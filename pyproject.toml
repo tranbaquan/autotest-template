@@ -1,0 +1,46 @@
+[project]
+name = "autotest"
+version = "0.1.0"
+description = "BDD Automation Testing Framework using pytest-bdd and Selenium"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=7.4.0",
+    "pytest-bdd>=7.0.0",
+    "pytest-html>=4.0.0",
+    "selenium>=4.15.0",
+    "webdriver-manager>=4.0.0",
+    "allure-pytest>=2.13.0",
+    "faker>=19.0.0",
+    "pydantic>=2.4.0",
+    "pyyaml>=6.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "pre-commit>=3.4.0"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--html=reports/report.html",
+    "--self-contained-html",
+    "-v"
+]
+markers = [
+    "smoke: Smoke tests",
+    "regression: Regression tests",
+    "api: API tests",
+    "ui: UI tests"
+]
+
+[tool.black]
+line-length = 88
+target-version = ['py312']

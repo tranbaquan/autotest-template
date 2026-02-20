@@ -1,0 +1,62 @@
+# Browser configuration
+browser:
+  default: chrome
+  headless: false
+  window_size: "1920,1080"
+  timeout:
+    implicit: 10
+    explicit: 30
+    page_load: 60
+
+# Test environment configuration
+environments:
+  dev:
+    base_url: "https://dev-example.com"
+    api_url: "https://jsonplaceholder.typicode.com"
+    database_url: "dev-db-connection-string"
+  staging:
+    base_url: "https://staging-example.com"
+    api_url: "https://jsonplaceholder.typicode.com"
+    database_url: "staging-db-connection-string"
+  prod:
+    base_url: "https://example.com"
+    api_url: "https://jsonplaceholder.typicode.com"
+    database_url: "prod-db-connection-string"
+
+# Test execution settings
+test_settings:
+  parallel_execution: false
+  max_workers: 4
+  retry_count: 2
+  screenshot_on_failure: true
+  video_recording: false
+
+# Reporting configuration
+reporting:
+  html_report: true
+  allure_report: true
+  json_report: false
+  report_title: "BDD Automation Test Results"
+
+# API testing configuration
+api_settings:
+  timeout: 30
+  retry_count: 3
+  retry_backoff_factor: 1
+  default_headers:
+    Content-Type: "application/json"
+    Accept: "application/json"
+    User-Agent: "BDD-Automation-Framework/1.0"
+  performance_thresholds:
+    max_response_time_ms: 2000
+    slow_response_time_ms: 1000
+  validation:
+    validate_ssl: true
+    verify_content_type: true
+
+# Logging configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file_handler: true
+  console_handler: true

@@ -1,0 +1,184 @@
+{
+  "comments": {
+    "valid_comment": {
+      "postId": 1,
+      "id": 1,
+      "name": "Test comment name",
+      "email": "test@example.com",
+      "body": "This is a test comment body with some meaningful content."
+    },
+    "sample_comments": [
+      {
+        "postId": 1,
+        "id": 1,
+        "name": "id labore ex et quam laborum",
+        "email": "Eliseo@gardner.biz",
+        "body": "laudantium enim quasi est quidem magnam voluptate ipsam eos\ntempora quo necessitatibus\ndolor quam autem quasi\nreiciendis et nam sapiente accusantium"
+      },
+      {
+        "postId": 1,
+        "id": 2,
+        "name": "quo vero reiciendis velit similique earum",
+        "email": "Jayne_Kuhic@sydney.com",
+        "body": "est natus enim nihil est dolore omnis voluptatem numquam\net omnis occaecati quod ullam at\nvoluptatem error expedita pariatur\nnihil sint nostrum voluptatem reiciendis et"
+      }
+    ]
+  },
+  "posts": {
+    "valid_post": {
+      "userId": 1,
+      "id": 1,
+      "title": "Test post title",
+      "body": "This is a test post body with meaningful content for testing purposes."
+    },
+    "new_post_data": {
+      "title": "Test Post Creation",
+      "body": "This is a test post created via API automation testing.",
+      "userId": 1
+    },
+    "update_post_data": {
+      "id": 1,
+      "title": "Updated Test Post Title",
+      "body": "This is an updated test post body.",
+      "userId": 1
+    },
+    "partial_update_data": {
+      "title": "Partially Updated Title"
+    },
+    "sample_posts": [
+      {
+        "userId": 1,
+        "id": 1,
+        "title": "sunt aut facere repellat provident occaecati excepturi optio reprehenderit",
+        "body": "quia et suscipit\nsuscipit recusandae consequuntur expedita et cum\nreprehenderit molestiae ut ut quas totam\nnostrum rerum est autem sunt rem eveniet architecto"
+      },
+      {
+        "userId": 1,
+        "id": 2,
+        "title": "qui est esse",
+        "body": "est rerum tempore vitae\nsequi sint nihil reprehenderit dolor beatae ea dolores neque\nfugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis\nqui aperiam non debitis possimus qui neque nisi nulla"
+      }
+    ]
+  },
+  "users": {
+    "valid_user": {
+      "id": 1,
+      "name": "Leanne Graham",
+      "username": "Bret",
+      "email": "Sincere@april.biz",
+      "phone": "1-770-736-8031 x56442",
+      "website": "hildegard.org",
+      "address": {
+        "street": "Kulas Light",
+        "suite": "Apt. 556",
+        "city": "Gwenborough",
+        "zipcode": "92998-3874",
+        "geo": {
+          "lat": "-37.3159",
+          "lng": "81.1496"
+        }
+      },
+      "company": {
+        "name": "Romaguera-Crona",
+        "catchPhrase": "Multi-layered client-server neural-net",
+        "bs": "harness real-time e-markets"
+      }
+    }
+  },
+  "albums": {
+    "valid_album": {
+      "userId": 1,
+      "id": 1,
+      "title": "Test album title"
+    }
+  },
+  "photos": {
+    "valid_photo": {
+      "albumId": 1,
+      "id": 1,
+      "title": "Test photo title",
+      "url": "https://via.placeholder.com/600/92c952",
+      "thumbnailUrl": "https://via.placeholder.com/150/92c952"
+    }
+  },
+  "todos": {
+    "valid_todo": {
+      "userId": 1,
+      "id": 1,
+      "title": "Test todo item",
+      "completed": false
+    },
+    "completed_todo": {
+      "userId": 1,
+      "id": 2,
+      "title": "Completed todo item",
+      "completed": true
+    }
+  },
+  "api_endpoints": {
+    "base_url": "https://jsonplaceholder.typicode.com",
+    "endpoints": {
+      "posts": "/posts",
+      "comments": "/comments",
+      "albums": "/albums",
+      "photos": "/photos",
+      "todos": "/todos",
+      "users": "/users"
+    },
+    "test_parameters": {
+      "postIds": [1, 2, 3, 5, 10],
+      "userIds": [1, 2, 3, 4, 5],
+      "albumIds": [1, 2, 3, 4, 5],
+      "valid_emails": [
+        "test@example.com",
+        "user@domain.com",
+        "valid.email@test.org"
+      ],
+      "invalid_emails": [
+        "invalid-email",
+        "no-at-symbol.com",
+        "@missing-domain.com",
+        "missing@.com"
+      ]
+    }
+  },
+  "validation_rules": {
+    "required_fields": {
+      "comment": ["postId", "id", "name", "email", "body"],
+      "post": ["userId", "id", "title", "body"],
+      "user": ["id", "name", "username", "email"],
+      "album": ["userId", "id", "title"],
+      "photo": ["albumId", "id", "title", "url", "thumbnailUrl"],
+      "todo": ["userId", "id", "title", "completed"]
+    },
+    "field_types": {
+      "comment": {
+        "postId": "integer",
+        "id": "integer",
+        "name": "string",
+        "email": "string",
+        "body": "string"
+      },
+      "post": {
+        "userId": "integer",
+        "id": "integer",
+        "title": "string",
+        "body": "string"
+      }
+    },
+    "performance_expectations": {
+      "max_response_time_ms": 2000,
+      "acceptable_response_time_ms": 1000,
+      "slow_response_threshold_ms": 1500
+    }
+  },
+  "error_scenarios": {
+    "invalid_ids": [0, -1, 99999, "invalid", null],
+    "empty_strings": ["", " ", "\t", "\n"],
+    "invalid_json": [
+      "invalid json string",
+      "{'malformed': json}",
+      "{incomplete json"
+    ]
+  }
+}
